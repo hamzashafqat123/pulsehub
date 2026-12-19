@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+# Test results
+TestResults/
+*.trx
+coverage*.xml
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Secrets
+.env
+appsettings.*.local.json

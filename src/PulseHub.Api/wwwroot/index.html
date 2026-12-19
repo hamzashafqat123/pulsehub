@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PulseHub - real-time notifications demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>PulseHub</h1>
+      <p class="tagline">Publish events over a REST API. Subscribers get them instantly over WebSockets, and catch up on anything they missed.</p>
+    </div>
+    <nav class="links">
+      <a href="/swagger">API docs</a>
+      <a href="/health">Health</a>
+      <span class="mono">hub: /hubs/notifications</span>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <!-- Publisher -->
+    <section class="card publisher">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">Publisher</p>
+          <h2>Alice <span class="role">publisher</span></h2>
+        </div>
+        <label class="switch" title="Publish a random event every 1.6 seconds">
+          <input type="checkbox" id="auto">
+          <span class="track"><span class="thumb"></span></span>
+          <span>Auto-generate</span>
+        </label>
+      </div>
+
+      <form id="publish-form" autocomplete="off">
+        <label>Topic
+          <select id="topic"></select>
+        </label>
+        <label>Type
+          <input id="type" value="order.created" maxlength="64" required>
+        </label>
+        <fieldset class="severity">
+          <legend>Severity</legend>
+          <label><input type="radio" name="severity" value="Info" checked><span class="sev sev-info">Info</span></label>
+          <label><input type="radio" name="severity" value="Warning"><span class="sev sev-warning">Warning</span></label>
+          <label><input type="radio" name="severity" value="Critical"><span class="sev sev-critical">Critical</span></label>
+        </fieldset>
+        <label>Message
+          <textarea id="message" rows="2" maxlength="400" required>Order #10431 placed by Contoso Ltd</textarea>
+        </label>
+        <label>Deliver to
+          <select id="target">
+            <option value="">Everyone subscribed to the topic</option>
+            <option value="bob">Only Bob (targeted)</option>
+            <option value="carol">Only Carol (targeted)</option>
+          </select>
+        </label>
+        <button type="submit" id="send">Publish event</button>
+        <p id="result" class="result" aria-live="polite"></p>
+      </form>
+
+      <div class="topics">
+        <p class="eyebrow">Topics and presence</p>
+        <ul id="topic-list"></ul>
+      </div>
+    </section>
+
+    <!-- Subscribers -->
+    <section class="card subscriber" data-user="bob"></section>
+    <section class="card subscriber" data-user="carol"></section>
+  </main>
+
+  <footer class="foot">
+    <span>Tokens on this page come from <code>POST /auth/token</code>, a demo-only endpoint with no password. Real deployments would use an identity provider.</span>
+    <span>Hamza Shafqat &middot; <a href="https://hamza-shafqat.pages.dev">hamza-shafqat.pages.dev</a></span>
+  </footer>
+
+  <template id="pane-template">
+    <div class="card-head">
+      <div>
+        <p class="eyebrow">Subscriber</p>
+        <h2><span class="dot" data-status></span><span data-name></span> <span class="role">subscriber</span></h2>
+      </div>
+      <div class="head-actions">
+        <span class="badge" data-unread>0 unread</span>
+        <button type="button" class="ghost" data-toggle>Disconnect</button>
+      </div>
+    </div>
+    <div class="chips" data-chips></div>
+    <div class="presence" data-presence></div>
+    <div class="feed-head">
+      <span>Live feed</span>
+      <button type="button" class="link" data-markall>Mark all read</button>
+    </div>
+    <ol class="feed" data-feed></ol>
+    <div class="toasts" data-toasts></div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
